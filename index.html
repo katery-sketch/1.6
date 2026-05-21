@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вправа 1.6 — Перша психологічна допомога</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;font-family:-apple-system,'Segoe UI',system-ui,Roboto,sans-serif;color:#1a1a1a;background:#fff;line-height:1.6}
+.screen{display:none}.screen.active{display:block}
+
+/* INTRO */
+.intro-wrap{max-width:720px;margin:0 auto}
+.ex-header{background:#1565C0;padding:28px 24px 24px;border-radius:0 0 16px 16px;margin-bottom:28px;position:relative;overflow:hidden}
+.ex-header .star{position:absolute;right:16px;bottom:-10px;font-size:66px;color:#FFD500;font-weight:900;line-height:1;opacity:.9}
+.ex-header .b1{position:absolute;right:80px;top:10px;width:16px;height:60px;background:rgba(255,255,255,.12);border-radius:4px;transform:rotate(-15deg)}
+.ex-header .b2{position:absolute;right:105px;top:6px;width:16px;height:65px;background:rgba(255,255,255,.09);border-radius:4px;transform:rotate(-15deg)}
+.ex-header .b3{position:absolute;right:130px;top:14px;width:16px;height:55px;background:rgba(255,255,255,.06);border-radius:4px;transform:rotate(-15deg)}
+.ex-header .lbl{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7);margin:0 0 4px}
+.ex-header h2{font-weight:800;font-size:24px;line-height:1.25;margin:0 0 10px;color:#fff;max-width:520px}
+.ex-header .badge{display:inline-block;background:rgba(255,255,255,.15);padding:8px 16px;border-radius:10px}
+.ex-header .badge p{font-size:16px;color:rgba(255,255,255,.92);margin:0;line-height:1.5}
+.intro-body{padding:0 24px 32px}
+.intro-desc{background:#EBF3FB;border-left:4px solid #1565C0;padding:16px 18px;border-radius:0 10px 10px 0;margin-bottom:20px}
+.intro-desc p{font-size:16px;line-height:1.65;color:#333}
+.intro-desc p+p{margin-top:10px}
+.intro-task{background:#EBF3FB;border:1px solid #3284e2;border-radius:10px;padding:12px 16px;margin-bottom:28px}
+.intro-task p{font-size:16px;color:#333;line-height:1.6}
+.btn-start{display:inline-flex;align-items:center;gap:8px;padding:12px 32px;background:#1565C0;color:#fff;font-family:inherit;font-weight:700;font-size:16px;border:none;border-radius:10px;cursor:pointer;transition:opacity .2s,transform .2s;letter-spacing:.02em}
+.btn-start:hover{opacity:.9;transform:translateY(-1px)}
+.ex-footer{text-align:center;padding:18px 24px 24px;border-top:2px solid #EBF3FB}
+.ex-footer p{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#bbb}
+
+/* GAME */
+.game-wrap{max-width:760px;margin:0 auto;padding:0 16px 32px}
+.game-header{background:#1565C0;padding:20px 24px 18px;border-radius:0 0 16px 16px;margin-bottom:14px;position:relative;overflow:hidden}
+.game-header .star{position:absolute;right:16px;bottom:-10px;font-size:54px;color:#FFD500;font-weight:900;line-height:1;opacity:.9}
+.game-header .b1{position:absolute;right:72px;top:8px;width:13px;height:50px;background:rgba(255,255,255,.12);border-radius:4px;transform:rotate(-15deg)}
+.game-header .b2{position:absolute;right:90px;top:4px;width:13px;height:54px;background:rgba(255,255,255,.09);border-radius:4px;transform:rotate(-15deg)}
+.game-header .b3{position:absolute;right:108px;top:10px;width:13px;height:46px;background:rgba(255,255,255,.06);border-radius:4px;transform:rotate(-15deg)}
+.game-header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-right:72px;position:relative;z-index:1}
+.game-header h2{font-size:18px;font-weight:800;color:#fff;margin:0}
+.progress-lbl{font-size:14px;font-weight:600;color:rgba(255,255,255,.8);white-space:nowrap;flex-shrink:0}
+
+/* ZONES */
+.zones-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.drop-zone{border:2px dashed #e0e0e0;border-radius:12px;padding:6px;min-height:140px;display:flex;flex-direction:column;transition:border-color .2s,background .2s}
+.zone-hdr{padding:8px 6px 6px;border-radius:8px;margin-bottom:6px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:60px;justify-content:flex-start}
+.zone-icon{font-size:22px;line-height:1;margin-bottom:4px;display:block}
+.zone-name{font-size:14px;font-weight:700;display:block;line-height:1.3}
+.zone-cards-list{display:flex;flex-direction:column;gap:4px;flex:1}
+
+.zone-helps .zone-hdr{background:rgba(46,125,50,.1);color:#2E7D32;border:1.5px solid #2E7D32}
+.zone-helps.drag-over{border-color:#2E7D32;background:rgba(46,125,50,.04)}
+.zone-worsens .zone-hdr{background:rgba(198,40,40,.1);color:#C62828;border:1.5px solid #C62828}
+.zone-worsens.drag-over{border-color:#C62828;background:rgba(198,40,40,.04)}
+
+/* CARDS */
+.card-bank-section{margin-bottom:14px}
+.card-bank-label{font-size:13px;color:#777;font-style:italic;margin-bottom:8px}
+.card-bank{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;min-height:32px}
+.drag-card{padding:7px 10px;background:#fff;border:2px solid #e0e0e0;border-radius:8px;font-size:16px;line-height:1.4;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;transition:border-color .2s,box-shadow .2s,transform .15s;width:100%}
+.drag-card .card-block{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#999;margin-bottom:3px;display:block}
+.drag-card:hover{border-color:#1565C0;box-shadow:0 2px 8px rgba(0,0,0,.1);transform:translateY(-1px)}
+.drag-card.dragging{opacity:.4;transform:rotate(1deg)}
+.drag-card.selected-card{border-color:#1565C0;background:rgba(21,101,192,.06);box-shadow:0 0 0 3px rgba(21,101,192,.18)}
+.drag-card.placed{display:none}
+.drag-card.touch-dragging{opacity:.3}
+.placed-card{background:#fff;border:1.5px solid #e0e0e0;border-radius:6px;padding:5px 8px;font-size:16px;line-height:1.35;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;transition:border-color .2s}
+.placed-card:hover{border-color:#1565C0}
+.placed-card.dragging,.placed-card.touch-dragging{opacity:.3}
+.placed-card.correct{border-color:#4CAF50;background:#E8F5E9;pointer-events:none;cursor:default}
+.placed-card.wrong{border-color:#E53935;background:#FFEBEE}
+.touch-ghost{position:fixed;z-index:9999;pointer-events:none;opacity:.9;transform:rotate(2deg) scale(1.03);box-shadow:0 8px 24px rgba(0,0,0,.2);background:#fff;border:2px solid #1565C0;border-radius:8px;padding:7px 10px;font-size:16px;line-height:1.4;font-family:inherit;max-width:280px;color:#1a1a1a}
+.game-nav{display:flex;justify-content:center;margin-top:8px}
+.btn-check{display:inline-flex;align-items:center;gap:8px;padding:12px 36px;background:#FFD500;color:#1a1a1a;font-family:inherit;font-weight:700;font-size:16px;border:none;border-radius:10px;cursor:pointer;transition:opacity .2s,transform .2s;letter-spacing:.02em}
+.btn-check:hover:not(:disabled){opacity:.9;transform:translateY(-1px)}
+.btn-check:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* FEEDBACK */
+.fb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center;padding:1rem}
+.fb-overlay.active{display:flex}
+.fb-modal{background:#fff;border-radius:16px;max-width:640px;width:100%;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.18);animation:modalIn .3s ease;overflow:hidden}
+@keyframes modalIn{from{transform:translateY(16px) scale(.97);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.fb-body{overflow-y:auto;flex:1;padding:1.4rem}
+.fb-success{background:#1565C0;border-radius:12px;padding:20px 22px;margin-bottom:18px;position:relative;overflow:hidden}
+.fb-success .star{position:absolute;right:12px;bottom:-6px;font-size:50px;color:#FFD500;font-weight:900;line-height:1;opacity:.8}
+.fb-success h3{font-weight:800;font-size:20px;color:#FFD500;margin:0}
+.fb-plain{padding:8px 4px 4px}
+.fb-plain p{font-size:16px;line-height:1.7;color:#333}
+.fb-plain p+p{margin-top:10px}
+.fb-footer{flex-shrink:0;padding:0 1.4rem 1.2rem;display:flex;justify-content:flex-end}
+.btn-retry{display:inline-flex;align-items:center;gap:8px;padding:10px 28px;background:#1565C0;color:#fff;font-family:inherit;font-weight:700;font-size:16px;border:none;border-radius:10px;cursor:pointer;transition:opacity .2s,transform .2s}
+.btn-retry:hover{opacity:.9;transform:translateY(-1px)}
+
+@media(max-width:620px){.card-bank{grid-template-columns:1fr}}
+@media(max-width:420px){.zones-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ===== INTRO ===== -->
+<div id="intro" class="screen active">
+  <div class="intro-wrap">
+    <div class="ex-header">
+      <div class="star">✳︎</div>
+      <div class="b1"></div><div class="b2"></div><div class="b3"></div>
+      <p class="lbl">Практична вправа до серії 1.6</p>
+      <h2>Перша психологічна допомога</h2>
+      <div class="badge"><p>Модуль 1. Роль бібліотек як простору психосоціальної підтримки</p></div>
+    </div>
+    <div class="intro-body">
+      <div class="intro-desc">
+        <p>У цій вправі ми пропонуємо вам пригадати базові дії <strong>першої психологічної допомоги (ППД)</strong>. Це підхід, який використовується у кризових ситуаціях, коли людина переживає сильний стрес і&nbsp;потребує підтримки тут і зараз.</p>
+        <p>Перша психологічна допомога не передбачає глибокого аналізу чи розвʼязання проблеми. <strong>Її завдання</strong> — допомогти людині відчути безпеку, трохи стабілізувати стан і&nbsp;зорієнтуватися у&nbsp;подальших кроках.</p>
+        <p>У реальній взаємодії багато рішень ухвалюють швидко та інтуїтивно. Саме тому важливо розуміти, які дії справді допомагають, а які можуть посилювати напруження навіть попри добрі&nbsp;наміри.</p>
+      </div>
+      <div class="intro-task">
+        <p><strong style="color:#1565C0">Ваше завдання:</strong> перетягніть кожне твердження до відповідного кошика — дії, що <strong>допомагають стабілізувати стан</strong> (відповідають принципам ППД), і дії, що <strong>можуть погіршити стан</strong> (яких варто уникати).</p>
+      </div>
+      <button class="btn-start" onclick="startGame()">Почати <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+    <div class="ex-footer"><p>&mdash; вправа 1.6 &mdash;</p></div>
+  </div>
+</div>
+
+<!-- ===== GAME ===== -->
+<div id="game" class="screen">
+  <div class="game-wrap">
+    <div class="game-header">
+      <div class="star">✳︎</div>
+      <div class="b1"></div><div class="b2"></div><div class="b3"></div>
+      <div class="game-header-inner">
+        <h2>Перша психологічна допомога</h2>
+        <div class="progress-lbl" id="progressLbl">0 / 22</div>
+      </div>
+    </div>
+    <div class="zones-grid">
+      <div class="drop-zone zone-helps" id="zone-helps" data-zone="helps">
+        <div class="zone-hdr"><span class="zone-icon">✅</span><span class="zone-name">Допомагає стабілізувати стан</span></div>
+        <div class="zone-cards-list" id="zc-helps"></div>
+      </div>
+      <div class="drop-zone zone-worsens" id="zone-worsens" data-zone="worsens">
+        <div class="zone-hdr"><span class="zone-icon">⛔</span><span class="zone-name">Може погіршити стан</span></div>
+        <div class="zone-cards-list" id="zc-worsens"></div>
+      </div>
+    </div>
+    <div class="card-bank-section">
+      <div class="card-bank-label">Перетягніть картки у відповідні кошики</div>
+      <div class="card-bank" id="cardBank"></div>
+    </div>
+    <div class="game-nav">
+      <button class="btn-check" id="btnCheck" onclick="checkAnswers()" disabled>Перевірити</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FEEDBACK OVERLAY ===== -->
+<div class="fb-overlay" id="fbOverlay">
+  <div class="fb-modal">
+    <div class="fb-body">
+      <div class="fb-success">
+        <div class="star">✳︎</div>
+        <h3>Завершальна картка</h3>
+      </div>
+      <div class="fb-plain">
+        <p>У більшості кризових ситуацій способи підтримки є значно простішими, ніж здається. Це не про «правильні слова» чи складні техніки, а про спокійну присутність, зрозумілі дії та повагу до стану людини.</p>
+        <p>Перша психологічна допомога працює тоді, коли ми не намагаємося виправити або пришвидшити реакцію, а допомагаємо нервовій системі поступово стабілізуватися, орієнтуючись на стан людини.</p>
+        <p>Саме така взаємодія знижує напруження і створює відчуття безпеки.</p>
+      </div>
+    </div>
+    <div class="fb-footer">
+      <button class="btn-retry" onclick="restartGame()">↺ Спробувати ще раз</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var CARDS=[
+  {id:1, text:"Спокійно представитися і сказати, де зараз перебуває людина",            correct:"helps",   block:"Ступор / «завмирання»"},
+  {id:2, text:"Поставити запитання, що допоможуть зорієнтуватися («Як вас звати?», «Де ми зараз?»)", correct:"helps", block:"Ступор / «завмирання»"},
+  {id:3, text:"Запропонувати назвати кілька предметів навколо",                           correct:"helps",   block:"Ступор / «завмирання»"},
+  {id:4, text:"Наполягати, щоб людина пояснила, що сталося",                             correct:"worsens", block:"Ступор / «завмирання»"},
+  {id:5, text:"Давати складні інструкції або ставити багато запитань поспіль",           correct:"worsens", block:"Ступор / «завмирання»"},
+  {id:6, text:"Запропонувати перейти у тихіше місце",                                    correct:"helps",   block:"Емоційне збудження / плач"},
+  {id:7, text:"Спокійно побути поруч без зайвих слів",                                   correct:"helps",   block:"Емоційне збудження / плач"},
+  {id:8, text:"Мʼяко запропонувати повільно подихати разом",                             correct:"helps",   block:"Емоційне збудження / плач"},
+  {id:9, text:"Сказати «Заспокойтеся негайно»",                                          correct:"worsens", block:"Емоційне збудження / плач"},
+  {id:10,text:"Зупиняти плач («Не плачте», «Опануйте себе»)",                           correct:"worsens", block:"Емоційне збудження / плач"},
+  {id:11,text:"Запропонувати випити води маленькими ковтками",                           correct:"helps",   block:"Емоційне збудження / плач"},
+  {id:12,text:"Говорити короткими і спокійними фразами",                                 correct:"helps",   block:"Агресія / роздратування"},
+  {id:13,text:"Визнати стан («Я бачу, що ця ситуація нелегка»)",                        correct:"helps",   block:"Агресія / роздратування"},
+  {id:14,text:"Відповісти різко або підвищити голос",                                    correct:"worsens", block:"Агресія / роздратування"},
+  {id:15,text:"Спробувати «поставити на місце»",                                         correct:"worsens", block:"Агресія / роздратування"},
+  {id:16,text:"Запропонувати зосередитися на тому, що може допомогти",                  correct:"helps",   block:"Агресія / роздратування"},
+  {id:17,text:"Запропонувати допомогу без тиску («Я поруч і хочу вам допомогти»)",      correct:"helps",   block:"Загальні принципи ППД"},
+  {id:18,text:"Тиснути з проханням детально розповісти все, що сталося",                 correct:"worsens", block:"Загальні принципи ППД"},
+  {id:19,text:"Давати швидкі поради («Вам треба просто заспокоїтись»)",                  correct:"worsens", block:"Загальні принципи ППД"},
+  {id:20,text:"Підказати, куди можна звернутися по додаткову допомогу",                  correct:"helps",   block:"Загальні принципи ППД"},
+  {id:21,text:"Обіцяти те, у чому ви не впевнені",                                       correct:"worsens", block:"Загальні принципи ППД"},
+  {id:22,text:"Допомогти звʼязатися з близькими",                                        correct:"helps",   block:"Загальні принципи ППД"}
+];
+var ZONES=['helps','worsens'];
+var TOTAL=22;
+var placedCards={};
+var selectedCard=null;
+var zonesReady=false;
+var isTouch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
+
+function shuffle(a){var b=[...a];for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+
+function startGame(){
+  document.getElementById('intro').classList.remove('active');
+  document.getElementById('game').classList.add('active');
+  placedCards={};selectedCard=null;
+  document.getElementById('btnCheck').disabled=true;
+  ZONES.forEach(function(z){document.getElementById('zc-'+z).innerHTML=''});
+
+  var bank=document.getElementById('cardBank');
+  bank.innerHTML='';
+  var ordered=shuffle(CARDS.slice());
+  ordered.forEach(function(card){
+    var el=document.createElement('div');
+    el.className='drag-card';el.id='card-'+card.id;el.dataset.cardId=card.id;
+    var blockLbl=document.createElement('span');
+    blockLbl.className='card-block';blockLbl.textContent=card.block;
+    el.appendChild(blockLbl);
+    el.appendChild(document.createTextNode(card.text));
+    if(isTouch){
+      el.draggable=false;
+      el.addEventListener('touchstart',function(e){touchStart(e,card.id)},{passive:false});
+      el.addEventListener('touchmove',touchMove,{passive:false});
+      el.addEventListener('touchend',function(e){touchEnd(e,card.id)},{passive:false});
+      el.addEventListener('touchcancel',function(e){touchEnd(e,card.id)},{passive:false});
+    }else{
+      el.draggable=true;
+      el.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',card.id);el.classList.add('dragging')});
+      el.addEventListener('dragend',function(){el.classList.remove('dragging')});
+      el.addEventListener('click',function(){cardClick(card.id)});
+    }
+    bank.appendChild(el);
+  });
+
+  if(!zonesReady){
+    zonesReady=true;
+    ZONES.forEach(function(z){
+      var zEl=document.getElementById('zone-'+z);
+      if(!isTouch){
+        zEl.addEventListener('dragover',function(e){e.preventDefault();zEl.classList.add('drag-over')});
+        zEl.addEventListener('dragleave',function(e){if(!zEl.contains(e.relatedTarget))zEl.classList.remove('drag-over')});
+        zEl.addEventListener('drop',function(e){e.preventDefault();zEl.classList.remove('drag-over');placeCard(parseInt(e.dataTransfer.getData('text/plain')),z)});
+      }
+      zEl.addEventListener('click',function(e){if(selectedCard!==null&&!e.target.closest('.placed-card')){placeCard(selectedCard,z);selectedCard=null}});
+    });
+    if(!isTouch){
+      bank.addEventListener('dragover',function(e){e.preventDefault()});
+      bank.addEventListener('drop',function(e){e.preventDefault();var cid=parseInt(e.dataTransfer.getData('text/plain'));if(placedCards[cid]!==undefined)returnCard(cid)});
+    }
+  }
+  updateProgress();
+}
+
+/* Touch drag */
+var tdId=null,tdEl=null,ghost=null,tx0=0,ty0=0,tMoved=false;
+var THRESH=8;
+
+function touchStart(e,id){
+  var el=document.getElementById('placed-'+id)||document.getElementById('card-'+id);
+  if(!el)return;
+  var t=e.touches[0];tx0=t.clientX;ty0=t.clientY;tdId=id;tdEl=el;tMoved=false;
+}
+function touchMove(e){
+  if(tdId===null)return;
+  if(e.cancelable)e.preventDefault();
+  var t=e.touches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;
+  if(!tMoved&&Math.sqrt(dx*dx+dy*dy)<THRESH)return;
+  tMoved=true;
+  if(!ghost){
+    ghost=document.createElement('div');ghost.className='touch-ghost';
+    var c=CARDS.find(function(x){return x.id===tdId});ghost.textContent=c?c.text:'';
+    document.body.appendChild(ghost);tdEl.classList.add('touch-dragging');
+  }
+  ghost.style.left=(t.clientX-80)+'px';ghost.style.top=(t.clientY-20)+'px';
+  ZONES.forEach(function(z){document.getElementById('zone-'+z).classList.remove('drag-over')});
+  var under=document.elementFromPoint(t.clientX,t.clientY);
+  if(under){var zEl=under.closest('.drop-zone');if(zEl)zEl.classList.add('drag-over')}
+}
+function touchEnd(e,id){
+  if(tdId===null)return;
+  var cid=tdId,wasPlaced=(placedCards[cid]!==undefined);
+  if(!tMoved){
+    tdId=null;tdEl=null;
+    if(wasPlaced){if(selectedCard===null)returnCard(cid)}else{cardClick(cid)}
+    return;
+  }
+  e.preventDefault();
+  var t=e.changedTouches[0];
+  if(ghost){ghost.remove();ghost=null}
+  if(tdEl)tdEl.classList.remove('touch-dragging');
+  ZONES.forEach(function(z){document.getElementById('zone-'+z).classList.remove('drag-over')});
+  var under=document.elementFromPoint(t.clientX,t.clientY),handled=false;
+  if(under){
+    var zEl=under.closest('.drop-zone');
+    if(zEl&&zEl.dataset.zone){placeCard(cid,zEl.dataset.zone);handled=true}
+    if(!handled&&under.closest('#cardBank')&&wasPlaced){returnCard(cid)}
+  }
+  tdId=null;tdEl=null;tMoved=false;
+}
+
+function cardClick(id){
+  var el=document.getElementById('card-'+id);
+  if(!el||el.classList.contains('placed'))return;
+  if(selectedCard===id){el.classList.remove('selected-card');selectedCard=null;return}
+  if(selectedCard!==null){var p=document.getElementById('card-'+selectedCard);if(p)p.classList.remove('selected-card')}
+  selectedCard=id;el.classList.add('selected-card');
+}
+
+function placeCard(id,zone){
+  var card=CARDS.find(function(c){return c.id===id});
+  if(!card)return;
+  var bankCard=document.getElementById('card-'+id);if(!bankCard)return;
+  var existing=document.getElementById('placed-'+id);
+  if(existing){if(placedCards[id]===zone)return;existing.remove()}
+  else{bankCard.classList.remove('selected-card');bankCard.classList.add('placed')}
+  placedCards[id]=zone;
+  var pEl=document.createElement('div');
+  pEl.className='placed-card';pEl.id='placed-'+id;pEl.dataset.cardId=id;pEl.textContent=card.text;
+  pEl.addEventListener('click',function(e){
+    if(selectedCard!==null){e.stopPropagation();placeCard(selectedCard,zone);selectedCard=null;return}
+    e.stopPropagation();returnCard(id);
+  });
+  if(isTouch){
+    pEl.addEventListener('touchstart',function(e){e.stopPropagation();touchStart(e,id)},{passive:false});
+    pEl.addEventListener('touchmove',touchMove,{passive:false});
+    pEl.addEventListener('touchend',function(e){touchEnd(e,id)},{passive:false});
+    pEl.addEventListener('touchcancel',function(e){touchEnd(e,id)},{passive:false});
+  }else{
+    pEl.draggable=true;
+    pEl.addEventListener('dragstart',function(e){e.stopPropagation();e.dataTransfer.setData('text/plain',id);pEl.classList.add('dragging')});
+    pEl.addEventListener('dragend',function(){pEl.classList.remove('dragging')});
+  }
+  document.getElementById('zc-'+zone).appendChild(pEl);
+  updateProgress();
+}
+
+function returnCard(id){
+  var pEl=document.getElementById('placed-'+id);
+  if(pEl&&pEl.classList.contains('correct'))return;
+  if(pEl)pEl.remove();
+  delete placedCards[id];
+  var b=document.getElementById('card-'+id);if(b)b.classList.remove('placed');
+  updateProgress();
+}
+
+function updateProgress(){
+  var n=Object.keys(placedCards).length;
+  document.getElementById('progressLbl').textContent=n+' / '+TOTAL;
+  document.getElementById('btnCheck').disabled=(n<TOTAL);
+}
+
+function restartGame(){
+  document.getElementById('fbOverlay').classList.remove('active');
+  document.getElementById('game').classList.remove('active');
+  document.getElementById('intro').classList.add('active');
+  placedCards={};selectedCard=null;zonesReady=false;
+  ZONES.forEach(function(z){var zc=document.getElementById('zc-'+z);if(zc)zc.innerHTML=''});
+  var bank=document.getElementById('cardBank');if(bank)bank.innerHTML='';
+  updateProgress();
+}
+
+function checkAnswers(){
+  var allOk=true;
+  CARDS.forEach(function(card){
+    var pEl=document.getElementById('placed-'+card.id);if(!pEl)return;
+    if(placedCards[card.id]===card.correct){pEl.classList.remove('wrong');pEl.classList.add('correct')}
+    else{pEl.classList.remove('correct');pEl.classList.add('wrong');allOk=false}
+  });
+  if(allOk)document.getElementById('fbOverlay').classList.add('active');
+}
+</script>
+</body>
+</html>
